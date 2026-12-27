@@ -1,0 +1,340 @@
+/* ========== Couleurs et base ========== */
+:root {
+  color-scheme: light; /* garde la page claire meme si le Mac est en mode sombre */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #faf6ef;
+  color: #2b3a3f;
+  font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* ========== Barre de navigation ========== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 12px 24px;
+  background: #12343b;
+}
+
+.navbar .container-fluid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar-brand:hover {
+  color: #ffffff;
+}
+
+.navbar-brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.navbar .nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.navbar .nav-link {
+  padding: 8px 14px;
+  border-radius: 6px;
+  color: #ffffff;
+  text-decoration: none;
+  text-transform: capitalize;
+  transition: background 0.2s;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  background: #1f7a8c;
+  color: #ffffff;
+}
+
+.navbar .nav-link.disabled {
+  opacity: 0.6;
+}
+
+/* ========== Grande image ========== */
+.hero img {
+  display: block;
+  width: 100%;
+  height: 60vh;
+  object-fit: cover;
+}
+
+/* ========== Cartes des destinations ========== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+  justify-content: center;
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e3dccf;
+  border-radius: 14px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(18, 52, 59, 0.12);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.card-body h4 {
+  margin: 0 0 10px;
+  color: #12343b;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* premiere lettre en majuscule : greece -> Greece */
+.card-body h4::first-letter {
+  text-transform: uppercase;
+}
+
+.card-text {
+  color: #2b3a3f;
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+}
+
+/* ========== Boutons ========== */
+.card .btn-solid,
+.accordion-body button {
+  display: inline-block;
+  padding: 10px 22px;
+  background: #c8501e;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.card .btn-solid {
+  margin-top: auto; /* boutons alignes en bas des cartes */
+  align-self: center;
+}
+
+.card .btn-solid:hover,
+.accordion-body button:hover {
+  background: #12343b;
+  color: #ffffff;
+}
+
+/* ========== Accordeon (tours) ========== */
+.accordion {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px 56px;
+}
+
+.accordion-item {
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e3dccf;
+  border-radius: 10px;
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  color: #12343b;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion-header::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-item[open] .accordion-header {
+  background: #1f7a8c;
+  color: #ffffff;
+}
+
+.accordion-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s;
+}
+
+.accordion-item[open] .accordion-icon {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  color: #2b3a3f;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+}
+
+/* ========== Formulaire de contact ========== */
+.contact {
+  width: calc(100% - 40px);
+  max-width: 600px;
+  margin: 0 auto 20px;
+}
+
+.contact .form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #12343b;
+  font-weight: 600;
+}
+
+.contact .form-label::first-letter {
+  text-transform: uppercase;
+}
+
+.contact .form-control {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  background: #ffffff;
+  border: 1px solid #8a979a;
+  border-radius: 8px;
+  color: #2b3a3f;
+  font: inherit;
+  resize: vertical;
+}
+
+.contact .form-control:focus {
+  border-color: #1f7a8c;
+  outline: 3px solid rgba(31, 122, 140, 0.3);
+}
+
+/* bouton Send */
+.btn-send {
+  display: block;
+  width: 100%;
+  padding: 12px 22px;
+  background: #c8501e;
+  border: none;
+  border-radius: 8px;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-send:hover {
+  background: #12343b;
+}
+
+/* ========== Pied de page ========== */
+footer {
+  margin-top: 56px;
+  padding: 40px 20px;
+  background: #12343b;
+  color: #ffffff;
+  text-align: center;
+}
+
+footer h2 {
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+footer a {
+  display: inline-block;
+  margin: 0 6px 10px;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+footer a:hover {
+  background: #1f7a8c;
+  color: #ffffff;
+}
+
+footer p {
+  margin: 18px 0 0;
+  font-size: 0.9rem;
+}
+
+/* ========== Telephone ========== */
+@media (max-width: 600px) {
+  .navbar .container-fluid {
+    justify-content: center;
+  }
+
+  .hero img {
+    height: 40vh;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 320px);
+    padding: 36px 20px;
+  }
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
